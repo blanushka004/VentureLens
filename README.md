@@ -1,180 +1,48 @@
-# 🚀 VentureLens
+# VentureLens | Indian Startup Funding Analytics
 
-### AI-Powered Startup Ecosystem Intelligence & Decision Support Platform
+VentureLens turns historical startup funding records into an interactive dashboard for exploring deal activity, sector concentration, city trends, and investor participation.
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://venturelens-ndwamgacaumbbxxlwtn99m.streamlit.app/)
-[![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?logo=github)](https://github.com/blanushka004/VentureLens)
+[Open the hosted dashboard](https://venturelens-ndwamgacaumbbxxlwtn99m.streamlit.app/) · [Local setup](#run-locally) · [Sample dataset](data/raw/indian_startup_funding.csv)
 
-VentureLens is an interactive startup intelligence and decision-support platform built to analyze the Indian startup ecosystem.
+## Explore the dashboard
 
-It combines **PostgreSQL, ETL pipelines, multidimensional analytics, OLAP operations, funding forecasting, startup evaluation, investor intelligence, AI-assisted insights, and interactive reporting** in a Streamlit application.
+| View | Questions you can explore |
+| --- | --- |
+| Executive Overview | How much funding is recorded and how does activity change over time? |
+| Industry and Geography | Which sectors or cities account for the most recorded funding? |
+| Investor Intelligence | Which investors appear across startups and funding rounds? |
+| Startup Explorer and OLAP | How do funding patterns change when you group or filter the data? |
+| Funding Forecast and Reports | What does a linear trend project, and which results can be exported? |
 
-Unlike a traditional static dashboard, VentureLens allows users to explore ecosystem data, compare startups and industries, analyze investors, forecast funding trends, ask analytical questions, and evaluate their own startup ideas.
+## Data flow
 
----
+```mermaid
+flowchart LR
+    CSV[Historical funding CSV] --> ETL[Python ETL]
+    ETL --> DB[(PostgreSQL)]
+    DB --> Queries[SQLAlchemy analytics]
+    Queries --> UI[Streamlit and Plotly]
+    Queries --> Model[Linear funding projection]
+    Model --> UI
+```
 
-## 🎯 Problem Statement
+The ETL layer checks required columns, parses dates and amounts, and loads startups, funding rounds, investors, and their relationships. The analytics modules serve reusable queries to the Streamlit pages. Startup scoring and investor matching use rule-based logic.
 
-Startup ecosystem data is often fragmented across funding reports, investor databases, market studies, and individual company records.
+## Run locally
 
-Founders, analysts, and investors may want to answer questions such as:
+Create an empty PostgreSQL database and set `DATABASE_URL` to its connection URL. Run these commands from the repository root.
 
-- Which industries attract the most funding?
-- Which startup hubs are growing?
-- Who are the most active investors?
-- Which startups show strong funding momentum?
-- How is startup funding changing over time?
-- What could future funding activity look like?
-- Which industries appear promising?
-- How viable is a new startup idea based on its characteristics?
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m database.init_db
+python -m etl.load
+python -m streamlit run app.py
+```
 
-VentureLens brings these analyses into a single interactive platform.
+Use a fresh database for the initial import. For Streamlit Community Cloud, use `app.py` as the entry point and provide `DATABASE_URL` through the deployment environment. Initialize and load the database before using the dashboard.
 
----
+## How to interpret the results
 
-## ✨ Key Features
-
-### 📊 Executive Intelligence
-
-Provides a high-level view of the startup ecosystem with:
-
-- Total startups
-- Total funding
-- Funding rounds
-- Active investors
-- Leading industries
-- Leading startup cities
-- Funding trends
-
----
-
-### 🏢 Startup Ecosystem Analysis
-
-Explore startup activity across:
-
-- Industries
-- Locations
-- Funding history
-- Funding momentum
-- Recently funded startups
-- Most active startups
-
----
-
-### 💰 Funding Intelligence
-
-Analyze:
-
-- Yearly funding trends
-- Monthly and quarterly funding
-- Funding-stage distribution
-- Average funding size
-- Largest funding rounds
-- Year-over-year growth
-
----
-
-### 🧠 Industry Intelligence
-
-Compare industries using:
-
-- Total funding
-- Startup count
-- Funding rounds
-- Market share
-- Historical funding trends
-- Industry growth
-
----
-
-### 🏦 Investor Intelligence
-
-Explore investor behavior including:
-
-- Most active investors
-- Investor portfolios
-- Industry preferences
-- Geographic reach
-- Investment activity by year
-- Diversified investors
-- Co-investment relationships
-
----
-
-### 🌍 Geographic Intelligence
-
-Analyze startup hubs using:
-
-- Startup concentration
-- Funding concentration
-- Industry distribution
-- Investor activity
-- City-level funding growth
-- Average startup funding
-
----
-
-### 🔎 Startup Explorer
-
-Explore and compare startups based on:
-
-- Funding history
-- Industry
-- Location
-- Funding rounds
-- Funding momentum
-- Relative ecosystem position
-
----
-
-## 🚀 Startup Evaluation Engine
-
-One of the core decision-support features of VentureLens allows users to evaluate their own startup idea.
-
-Users can provide details such as:
-
-- Industry
-- City
-- Startup stage
-- Team size
-- Founder experience
-- Revenue
-- User traction
-- Funding requirement
-- Market size
-- Competition level
-- Business model
-
-VentureLens generates an analytical assessment including:
-
-- **Venture Potential Score**
-- **Success Potential Estimate**
-- **Funding Readiness**
-- **Risk Assessment**
-- **Strengths**
-- **Weaknesses**
-- **Recommended Actions**
-- **Potential Investor Matches**
-
-The assessment combines user-provided information with signals derived from the VentureLens startup ecosystem dataset.
-
-> The evaluation is intended as a decision-support estimate and not a guarantee of startup success.
-
----
-
-## 🤖 VentureLens Intelligence Assistant
-
-VentureLens includes a natural-language analytics interface that helps users ask questions about the startup ecosystem.
-
-Example questions:
-
-```text
-Which industries received the highest funding?
-
-Who are the most active investors?
-
-Which startups raised the most funding?
-
-What is the funding outlook for the next three years?
-
-Which sectors currently dominate the ecosystem?
+The dashboard reflects the historical records in the bundled CSV. The funding forecast uses linear regression on annual totals. The repository includes manual analytics check scripts. Forecast backtesting and assertion-based checks for aggregate totals are still open.
