@@ -2,7 +2,7 @@
 
 VentureLens turns historical startup funding records into an interactive dashboard for exploring deal activity, sector concentration, city trends, and investor participation.
 
-[Open the hosted dashboard](https://venturelens-ndwamgacaumbbxxlwtn99m.streamlit.app/) · [Local setup](#run-locally) · [Sample dataset](data/raw/indian_startup_funding.csv)
+[Open the Vercel dashboard](https://venture-lens-mu.vercel.app/) · [Local setup](#run-locally) · [Sample dataset](data/raw/indian_startup_funding.csv)
 
 ## Explore the dashboard
 
