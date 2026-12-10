@@ -46,3 +46,25 @@ Use a fresh database for the initial import. For Streamlit Community Cloud, use 
 ## How to interpret the results
 
 The dashboard reflects the historical records in the bundled CSV. The funding forecast uses linear regression on annual totals. The repository includes manual analytics check scripts. Forecast backtesting and assertion-based checks for aggregate totals are still open.
+
+## Vercel frontend
+
+The static frontend in `frontend/` hosts all 12 dashboard views. It uses per-view snapshots of
+the bundled historical dataset and fetches each view's data on demand. The frontend needs no
+database or application secrets at runtime. The Streamlit entry point is available for live
+database queries and report regeneration.
+
+In Vercel, import this GitHub repository, set **Root Directory** to `frontend`, and choose the
+**Other** framework preset. The build command and output directory are declared in
+`frontend/vercel.json`. The local equivalent is:
+
+```bash
+cd frontend
+node build.mjs
+python3 -m http.server 8000 --directory dist
+```
+
+To refresh the snapshots, initialize a fresh PostgreSQL database with the checked-in public CSV
+using the setup steps above. From the repository root, run
+`python -m frontend.export_data` and commit the resulting files in `frontend/data/`.
+Use the database seeded with public data for this export because Vercel serves these files publicly.
