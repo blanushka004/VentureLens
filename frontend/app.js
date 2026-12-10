@@ -13,6 +13,20 @@ const pages = {
   evaluator: ['Startup Evaluator', 'Assess venture potential and find investors using historical activity.'],
 };
 
+const theme = document.querySelector('#theme');
+const themeRoot = document.documentElement;
+theme.value = themeRoot.dataset.theme ?? 'system';
+theme.addEventListener('change', () => {
+  if (theme.value === 'system') delete themeRoot.dataset.theme;
+  else themeRoot.dataset.theme = theme.value;
+  try {
+    if (theme.value === 'system') localStorage.removeItem('venturelens-theme');
+    else localStorage.setItem('venturelens-theme', theme.value);
+  } catch {
+    // The selected appearance remains active for this visit.
+  }
+});
+
 const main = document.querySelector('main');
 const nav = document.querySelector('nav');
 const cache = new Map();

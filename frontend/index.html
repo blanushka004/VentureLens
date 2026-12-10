@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore historical Indian startup funding, investors and markets.">
   <title>VentureLens · Indian Startup Funding</title>
+  <script>
+    try {
+      const theme = localStorage.getItem('venturelens-theme');
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    } catch {
+      // System appearance still works when storage is blocked.
+    }
+  </script>
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.js"></script>
 </head>
@@ -13,6 +21,14 @@
   <aside>
     <a class="brand" href="#overview"><span aria-hidden="true">VL</span> VentureLens</a>
     <nav aria-label="Dashboard views"></nav>
+    <label class="theme-picker" for="theme">
+      Theme
+      <select id="theme">
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </label>
     <a class="source" href="https://github.com/blanushka004/VentureLens">View source ↗</a>
   </aside>
   <main id="main" tabindex="-1" aria-busy="true"><p role="status">Loading dashboard…</p></main>
