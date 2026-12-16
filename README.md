@@ -6,11 +6,11 @@ VentureLens turns historical startup funding records into an interactive dashboa
 
 ## Video demo
 
-**[Watch the VentureLens walkthrough (1:52)](https://raw.githubusercontent.com/blanushka004/VentureLens/main/docs/demo/walkthrough.mp4)** · [Download MP4](https://github.com/blanushka004/VentureLens/raw/refs/heads/main/docs/demo/walkthrough.mp4)
+**[Watch the VentureLens walkthrough (1:52)](https://cdn.jsdelivr.net/gh/blanushka004/VentureLens@8de271fba2dd6cc8bbdca253ca603a1e0d4d61a1/docs/demo/walkthrough.mp4)** · [Download MP4](https://github.com/blanushka004/VentureLens/raw/refs/heads/main/docs/demo/walkthrough.mp4)
 
 Explore funding rounds, filter startups by industry and evaluate a sample venture.
 
-<a href="https://raw.githubusercontent.com/blanushka004/VentureLens/main/docs/demo/walkthrough.mp4"><img src="docs/demo/preview.jpg" alt="Play the VentureLens demo (1:52)" width="540"></a>
+<a href="https://cdn.jsdelivr.net/gh/blanushka004/VentureLens@8de271fba2dd6cc8bbdca253ca603a1e0d4d61a1/docs/demo/walkthrough.mp4"><img src="docs/demo/preview.jpg" alt="Play the VentureLens demo (1:52)" width="540"></a>
 
 ## Project metrics
 
