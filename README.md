@@ -4,6 +4,18 @@ VentureLens turns historical startup funding records into an interactive dashboa
 
 [Open the Vercel dashboard](https://venture-lens-mu.vercel.app/) · [Local setup](#run-locally) · [Sample dataset](data/raw/indian_startup_funding.csv)
 
+## Project metrics
+
+| Bundled dataset | Value |
+| --- | ---: |
+| Funding rounds, 2020–2025 | 1,100 |
+| Startups | 180 |
+| Investors | 26 |
+| Recorded funding | $28.09 billion |
+| Dashboard views | 12 |
+
+The [dashboard snapshot](frontend/data/overview.json) summarizes the [sample CSV](data/raw/indian_startup_funding.csv). The figures apply only to this sample.
+
 ## Explore the dashboard
 
 | View | Questions you can explore |
