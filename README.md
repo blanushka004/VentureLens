@@ -4,6 +4,14 @@ VentureLens turns historical startup funding records into an interactive dashboa
 
 [Open the Vercel dashboard](https://venture-lens-mu.vercel.app/) · [Local setup](#run-locally) · [Sample dataset](data/raw/indian_startup_funding.csv)
 
+## Video demo
+
+**[Watch the VentureLens walkthrough (1:52)](https://raw.githubusercontent.com/blanushka004/VentureLens/main/docs/demo/walkthrough.mp4)** · [Download MP4](https://github.com/blanushka004/VentureLens/raw/refs/heads/main/docs/demo/walkthrough.mp4)
+
+Explore funding rounds, filter startups by industry and evaluate a sample venture.
+
+<a href="https://raw.githubusercontent.com/blanushka004/VentureLens/main/docs/demo/walkthrough.mp4"><img src="docs/demo/preview.jpg" alt="Play the VentureLens demo (1:52)" width="540"></a>
+
 ## Project metrics
 
 | Bundled dataset | Value |
