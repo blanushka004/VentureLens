@@ -26,19 +26,25 @@ The [dashboard snapshot](frontend/data/overview.json) summarizes the [sample CSV
 | Startup Explorer and OLAP | How do funding patterns change when you group or filter the data? |
 | Funding Forecast and Reports | What does a linear trend project, and which results can be exported? |
 
-## Data flow
+## Architecture
 
 ```mermaid
-flowchart LR
-    CSV[Historical funding CSV] --> ETL[Python ETL]
-    ETL --> DB[(PostgreSQL)]
-    DB --> Queries[SQLAlchemy analytics]
-    Queries --> UI[Streamlit and Plotly]
-    Queries --> Model[Linear funding projection]
-    Model --> UI
+flowchart TD
+    CSV["Funding CSV"] --> ETL["Python ETL"]
+    ETL --> DB[("PostgreSQL")]
+    DB --> Query["SQLAlchemy analytics"]
+    Query --> Live["Streamlit and Plotly"]
+    Query --> Export["Python snapshot export"]
+    Export --> Files["JSON snapshots and reports"]
+    Files --> Static["Static dashboard on Vercel"]
 ```
 
-The ETL layer checks required columns, parses dates and amounts, and loads startups, funding rounds, investors, and their relationships. The analytics modules serve reusable queries to the Streamlit pages. Startup scoring and investor matching use rule-based logic.
+The [ETL pipeline](etl/) validates columns, parses amounts and dates, and loads startups, rounds and investor relationships into PostgreSQL. The two interfaces use those records differently.
+
+- **Streamlit** runs [analytics queries](analytics/) against PostgreSQL when users explore the data.
+- **Vercel** serves [precomputed snapshots](frontend/data/) on demand. To publish updated numbers, run the [exporter](frontend/export_data.py) against the refreshed database and redeploy the frontend. The hosted dashboard needs no database credentials.
+
+The [forecasting module](forecasting/) fits a linear model to annual totals. [Startup scoring and investor matching](ai/) use rules based on the entered profile and historical records.
 
 ## Run locally
 
