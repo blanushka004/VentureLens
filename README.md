@@ -4,6 +4,17 @@ VentureLens turns historical startup funding records into an interactive dashboa
 
 [Open the Vercel dashboard](https://venture-lens-mu.vercel.app/) · [Local setup](#run-locally) · [Sample dataset](data/raw/indian_startup_funding.csv)
 
+## Engineering Highlights
+
+- **Data engineering:** Python-based ETL pipeline for data validation, transformation, and structured PostgreSQL ingestion.
+- **Multidimensional analytics:** OLAP-style exploration across industries, cities, investors, startups, and funding stages.
+- **Predictive analytics:** Linear regression-based forecasting using historical annual funding totals.
+- **Startup intelligence:** Rule-based venture scoring and investor matching using historical funding records.
+- **Data visualization:** 12 interactive dashboard views for funding trends, sector analysis, and investor participation.
+- **Dataset coverage:** Analysis of 1,100 funding rounds, 180 startups, and 26 investors, representing $28.09 billion in recorded sample funding.
+- **Dual architecture:** Streamlit for live PostgreSQL analytics and Vercel for precomputed, on-demand JSON snapshots.
+- **Deployment security:** Static dashboard delivery without exposing database credentials or requiring runtime application secrets.
+
 ## Video demo
 
 **[Watch the VentureLens walkthrough (1:52)](https://cdn.jsdelivr.net/gh/blanushka004/VentureLens@8de271fba2dd6cc8bbdca253ca603a1e0d4d61a1/docs/demo/walkthrough.mp4)** · [Download MP4](https://github.com/blanushka004/VentureLens/raw/refs/heads/main/docs/demo/walkthrough.mp4)
